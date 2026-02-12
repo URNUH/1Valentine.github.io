@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will you be my Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e8 100%);
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Floating hearts background */
+        .heart-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 182, 193, 0.3);
+            animation: float 10s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: slideIn 0.8s ease-out;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .bear {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff1493;
+            font-size: 28px;
+            margin-bottom: 35px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        button {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            touch-action: manipulation;
+        }
+
+        .yes-btn {
+            background: #ff1493;
+            color: white;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .yes-btn:active {
+            transform: scale(0.95);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .no-btn:active {
+            background: #d0d0d0;
+        }
+
+        /* Growing animation for Yes button */
+        .yes-btn.growing {
+            animation: grow 1.5s ease-out forwards;
+        }
+
+        @keyframes grow {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(50);
+                border-radius: 0;
+            }
+        }
+
+        /* Messages container */
+        .messages {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff1493;
+            z-index: 1000;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 30px 20px;
+        }
+
+        .messages.show {
+            display: flex;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .message {
+            font-family: 'Pacifico', cursive;
+            font-size: 24px;
+            margin: 15px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: messageAppear 1s ease-out forwards;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        .message:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .message:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        .message:nth-child(3) {
+            animation-delay: 1.3s;
+        }
+
+        .message:nth-child(4) {
+            animation-delay: 1.8s;
+        }
+
+        .message:nth-child(5) {
+            animation-delay: 2.3s;
+        }
+
+        @keyframes messageAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hearts for messages screen */
+        .message-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .message-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatHeart 3s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.1);
+            }
+        }
+
+        /* Tablet landscape adjustments */
+        @media (min-width: 600px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .bear {
+                width: 120px;
+                height: 120px;
+            }
+
+            .buttons {
+                flex-direction: row;
+            }
+
+            button {
+                font-size: 22px;
+                padding: 18px 40px;
+            }
+
+            .message {
+                font-size: 32px;
+            }
+
+            .message-heart {
+                font-size: 40px;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 900px) {
+            .container {
+                padding: 60px 80px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            button {
+                font-size: 24px;
+            }
+
+            .message {
+                font-size: 48px;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .bear {
+                width: 80px;
+                height: 80px;
+            }
+
+            button {
+                font-size: 18px;
+                padding: 14px 25px;
+            }
+
+            .message {
+                font-size: 20px;
+                margin: 12px 0;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background hearts -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- Main container -->
+    <div class="container" id="mainContainer">
+        <div class="bear">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Bear face -->
+                <circle cx="100" cy="100" r="60" fill="#d2691e"/>
+                <!-- Left ear -->
+                <circle cx="70" cy="60" r="25" fill="#d2691e"/>
+                <!-- Right ear -->
+                <circle cx="130" cy="60" r="25" fill="#d2691e"/>
+                <!-- Inner left ear -->
+                <circle cx="70" cy="60" r="15" fill="#f4a460"/>
+                <!-- Inner right ear -->
+                <circle cx="130" cy="60" r="15" fill="#f4a460"/>
+                <!-- Snout -->
+                <ellipse cx="100" cy="110" rx="30" ry="25" fill="#f4a460"/>
+                <!-- Nose -->
+                <circle cx="100" cy="105" r="8" fill="#8b4513"/>
+                <!-- Left eye -->
+                <circle cx="85" cy="90" r="6" fill="#000"/>
+                <!-- Right eye -->
+                <circle cx="115" cy="90" r="6" fill="#000"/>
+                <!-- Smile -->
+                <path d="M 85 115 Q 100 125 115 115" stroke="#8b4513" stroke-width="3" fill="none"/>
+            </svg>
+        </div>
+        
+        <h1>Чи миний Valentine Болхуу ?</h1>
+        
+        <div class="buttons">
+            <button class="yes-btn" id="yesBtn">Тийм</button>
+            <button class="no-btn" id="noBtn">Зөвшөөрөхгүй !!!</button>
+        </div>
+    </div>
+
+    <!-- Messages container -->
+    <div class="messages" id="messages">
+        <div class="message-hearts" id="messageHearts"></div>
+        <div class="message">💕 Би чамд маш их хайртай! 💕</div>
+        <div class="message">✨ Чи миний амьдралын гэрэл! ✨</div>
+        <div class="message">🌹 Чамтай хамт байх нь аз жаргал! 🌹</div>
+        <div class="message">💖 Чи миний Valentine! 💖</div>
+        <div class="message">🥰 Үүрд хамт байцгаая! 🥰</div>
+    </div>
+
+    <script>
+        // Create floating hearts in background
+        function createBackgroundHearts() {
+            const heartBg = document.getElementById('heartBg');
+            const numHearts = window.innerWidth < 600 ? 10 : 15;
+            
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💗';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                heartBg.appendChild(heart);
+            }
+        }
+
+        // Create hearts for messages screen
+        function createMessageHearts() {
+            const messageHearts = document.getElementById('messageHearts');
+            const hearts = ['💕', '💖', '💗', '💓', '💝'];
+            const numHearts = window.innerWidth < 600 ? 15 : 20;
+            
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'message-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                messageHearts.appendChild(heart);
+            }
+        }
+
+        // Yes button click handler
+        document.getElementById('yesBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const yesBtn = this;
+            const mainContainer = document.getElementById('mainContainer');
+            const messages = document.getElementById('messages');
+            
+            // Add growing class to button
+            yesBtn.classList.add('growing');
+            
+            // Hide main container
+            setTimeout(() => {
+                mainContainer.style.display = 'none';
+            }, 800);
+            
+            // Show messages
+            setTimeout(() => {
+                messages.classList.add('show');
+                createMessageHearts();
+            }, 1500);
+        });
+
+        // No button - runs away on mobile (touch) and desktop (hover)
+        const noBtn = document.getElementById('noBtn');
+        
+        function moveButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+            
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transition = 'all 0.3s ease';
+        }
+        
+        // For desktop
+        noBtn.addEventListener('mouseenter', moveButton);
+        
+        // For mobile
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Prevent context menu on long press
+        noBtn.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Initialize background hearts
+        createBackgroundHearts();
+    </script>
+</body>
+</html>
